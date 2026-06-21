@@ -1,0 +1,242 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE DANI OFICIAL | Descargas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#050718',
+                        cardBg: '#0E1322',
+                        borderColor: 'rgba(59,130,246,0.3)',
+                        accentBlue: '#2563EB',
+                        accentCyan: '#06B6D4',
+                        success: '#10B981',
+                        danger: '#EF4444',
+                        textWhite: '#F8FAFC',
+                        textSoft: '#94A3B8'
+                    },
+                    fontFamily: { inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050718;
+            color: #F8FAFC;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        #particles-js {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at 20% 20%, rgba(37,99,235,0.18) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 30%, rgba(6,182,212,0.15) 0%, transparent 50%),
+                        #050718;
+        }
+        .contenido {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .titulo-principal {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(90deg, #60A5FA, #22D3EE, #93C5FD);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .divisor {
+            width: 200px; height: 3px;
+            margin: 0 auto 2.5rem;
+            background: linear-gradient(90deg, transparent, #3B82F6, #22D3EE, transparent);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(59,130,246,0.6);
+        }
+        .grid {
+            display: grid;
+            gap: 1.8rem;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .tarjeta {
+            background: rgba(14, 19, 34, 0.85);
+            border: 1px solid rgba(59,130,246,0.25);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .tarjeta:hover {
+            transform: translateY(-6px);
+            border-color: rgba(59,130,246,0.5);
+            box-shadow: 0 8px 25px rgba(37,99,235,0.25);
+        }
+        .tarjeta.desactivada {
+            opacity: 0.55;
+            filter: grayscale(0.7);
+        }
+        .img { width: 100%; height: 180px; object-fit: cover; }
+        .info { padding: 1.2rem; }
+        .titulo { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; color: #fff; }
+        .estado {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .estado.activo { background: rgba(16,185,129,0.15); color: #34D399; border: 1px solid rgba(16,185,129,0.3); }
+        .estado.desactivado { background: rgba(239,68,68,0.15); color: #F87171; border: 1px solid rgba(239,68,68,0.3); }
+        .btn {
+            width: 100%;
+            padding: 0.85rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        .btn.descargar { background: linear-gradient(135deg, #2563EB, #06B6D4); color: white; }
+        .btn.descargar:hover { box-shadow: 0 5px 15px rgba(37,99,235,0.4); }
+        .btn.bloqueado { background: #334155; color: #94A3B8; cursor: not-allowed; }
+
+        /* ✅ MENSAJE: CENTRO ABSOLUTO, SIN CUADRO, CON MOVIMIENTO */
+        @keyframes flotar {
+            0% { transform: translate(-50%, -50%) translateY(0); }
+            50% { transform: translate(-50%, -50%) translateY(-12px); }
+            100% { transform: translate(-50%, -50%) translateY(0); }
+        }
+        @keyframes brillo {
+            0% { text-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+            50% { text-shadow: 0 0 25px rgba(239, 68, 68, 0.7), 0 0 40px rgba(59, 130, 246, 0.3); }
+            100% { text-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+        }
+        @keyframes girarSuave {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .mantenimiento {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            z-index: 3;
+            animation: flotar 4s ease-in-out infinite;
+        }
+        .mantenimiento .icono {
+            font-size: 4rem;
+            color: #EF4444;
+            margin-bottom: 1.5rem;
+            animation: girarSuave 25s linear infinite;
+        }
+        .mantenimiento h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #F8FAFC;
+            margin-bottom: 1rem;
+            animation: brillo 3s ease-in-out infinite;
+        }
+        .mantenimiento p {
+            font-size: 1.15rem;
+            color: #94A3B8;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+<div id="particles-js"></div>
+<div class="contenido">
+    <h1 class="titulo-principal">THE DANI OFICIAL</h1>
+    <div class="divisor"></div>
+    <main id="contenido-principal"></main>
+</div>
+
+<script>
+particlesJS('particles-js', {
+    particles: {
+        number: { value: 70, density: { enable: true, value_area: 800 } },
+        color: { value: ['#3B82F6', '#22D3EE'] },
+        shape: { type: 'circle' },
+        opacity: { value: 0.45, random: true },
+        size: { value: 2.8, random: true },
+        line_linked: { enable: true, distance: 140, color: '#3B82F6', opacity: 0.18, width: 1 },
+        move: { enable: true, speed: 1.3, direction: 'none', random: true }
+    },
+    interactivity: { detect_on: 'canvas', events: { onhover: { enable: true, mode: 'grab' } } },
+    retina_detect: true
+});
+
+function cargarContenido() {
+    const estadoPagina = localStorage.getItem("estadoPagina") || "activo";
+    const contenedor = document.getElementById("contenido-principal");
+
+    // ✅ Mensaje centrado en toda la pantalla
+    if (estadoPagina !== "activo") {
+        contenedor.innerHTML = `
+            <div class="mantenimiento">
+                <i class="fa fa-wrench icono"></i>
+                <h2>Página en mantenimiento</h2>
+                <p>El servicio está temporalmente desactivado.<br>Vuelve más tarde.</p>
+            </div>`;
+        return;
+    }
+
+    const enlaces = JSON.parse(localStorage.getItem("enlaces")) || [];
+    if (enlaces.length === 0) {
+        contenedor.innerHTML = `
+            <div class="text-center pt-16">
+                <i class="fa fa-folder-open fa-4x text-textSoft mb-4"></i>
+                <h3 class="text-xl mb-2">No hay archivos disponibles</h3>
+                <p class="text-textSoft">En este momento no hay contenido para descargar.</p>
+            </div>`;
+        return;
+    }
+
+    let html = `<div class="grid">`;
+    enlaces.forEach(item => {
+        const activo = item.activo !== false;
+        html += `
+            <div class="tarjeta ${activo ? '' : 'desactivada'}">
+                <img src="${item.imagen || 'https://via.placeholder.com/400x180?text=Sin+Imagen'}" alt="${item.titulo}" class="img">
+                <div class="info">
+                    <h3 class="titulo">${item.titulo}</h3>
+                    <span class="estado ${activo ? 'activo' : 'desactivado'}">${activo ? '✅ Disponible' : '❌ No disponible'}</span>
+                    <a href="${activo ? item.url : 'javascript:void(0)'}" target="_blank" class="btn ${activo ? 'descargar' : 'bloqueado'}" ${activo ? '' : 'onclick="return false"'}>
+                        <i class="fa ${activo ? 'fa-download' : 'fa-lock'} mr-1"></i> ${activo ? 'Descargar' : 'No disponible'}
+                    </a>
+                </div>
+            </div>`;
+    });
+    html += `</div>`;
+    contenedor.innerHTML = html;
+}
+
+window.onload = cargarContenido;
+</script>
+</body>
+</html>
